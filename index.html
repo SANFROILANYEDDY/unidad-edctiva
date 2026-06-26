@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio LA PRIMERA - Plataforma Educativa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES Y VARIABLES --- */
+        :root {
+            --primary-color: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #E8F5E9;
+            --text-color: #333333;
+            --bg-light: #F4F6F4;
+            --white: #FFFFFF;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 80px 5% 40px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- PANTALLA DE BIENVENIDA --- */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(46, 125, 50, 0.4)), 
+                        url(imagenes/laprimera.webp) no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #welcome-screen.hidden {
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        #welcome-screen h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            animation: fadeInDown 1s ease;
+        }
+
+        #welcome-screen p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .btn-enter {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .btn-enter:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* --- ENCABEZADO Y NAVEGACIÓN --- */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .logo-container h2 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* --- SECCIÓN 1: INICIO --- */
+        #inicio {
+            padding-top: 40px;
+        }
+
+        .hero-banner {
+            height: 450px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(imagenes/fe.png) center/cover;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-banner h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+        }
+
+        .intro-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-destacada {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .card-destacada:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .card-destacada i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .card-destacada h4 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* --- SECCIÓN 2: COLEGIO (MISIÓN Y VISIÓN) --- */
+        #colegio {
+            background-color: var(--bg-light);
+        }
+
+        .colegio-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .colegio-text {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .mision-vision-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .mision-vision-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .colegio-img img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .colegio-img img:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- SECCIÓN 3: ACTIVIDADES --- */
+        .actividades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .actividad-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .actividad-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .actividad-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .actividad-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .actividad-card:hover .actividad-img img {
+            transform: scale(1.1);
+        }
+
+        .actividad-info {
+            padding: 20px;
+        }
+
+        .actividad-fecha {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .actividad-info h4 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        /* CALENDARIO DE EVENTOS */
+        .calendario-box {
+            background-color: var(--primary-light);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .calendario-box h3 {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+        }
+
+        .calendar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .calendar-item {
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .calendar-date {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* --- SECCIÓN 4: PANEL INFORMATIVO --- */
+        #panel {
+            background-color: var(--bg-light);
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .comunicado-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .comunicado-card:hover {
+            transform: scale(1.03);
+        }
+
+        .comunicado-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .comunicado-header i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .comunicado-fecha {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .comunicado-card h4 {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        /* --- SECCIÓN 5: FORMULARIO --- */
+        .form-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .mensaje-exito {
+            display: none;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            border: 1px solid var(--primary-color);
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: #1b3a1e;
+            color: var(--white);
+            padding: 50px 5% 20px 5%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-box h3, .footer-box h4 {
+            margin-bottom: 20px;
+            color: #A5D6A7;
+        }
+
+        .footer-box p, .footer-box li {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        .footer-box i {
+            margin-right: 10px;
+            color: #A5D6A7;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* --- BOTÓN VOLVER ARRIBA --- */
+        #btn-back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        #btn-back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #btn-back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        /* --- ANIMACIONES CSS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE (MÓVILES Y TABLETS) --- */
+        @media (max-width: 768px) {
+            #welcome-screen h1 { font-size: 2.5rem; }
+            #welcome-screen p { font-size: 1.1rem; }
+            
+            .menu-toggle { display: block; }
+            
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+
+            nav ul.active { left: 0; }
+
+            .colegio-container { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .hero-banner h3 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <h1>LA PRIMERA</h1>
+        <p>Te damos la Bienvenida los estudiantes Eddy y Froilan a la Plataforma Educativa del Colegio LA PRIMERA</p>
+        <button class="btn-enter" onclick="enterSite()">Ingresar <i class="fas fa-sign-in-alt"></i></button>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-graduation-cap"></i>
+            <h2>LA PRIMERA</h2>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#colegio" class="nav-link">Colegio</a></li>
+                <li><a href="#actividades" class="nav-link">Actividades</a></li>
+                <li><a href="#panel" class="nav-link">Panel Informativo</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio">
+        <div class="hero-banner">
+            <h3>Forjando Líderes del Mañana</h3>
+            <p>Una institución comprometida con la excelencia académica, los valores humanos y el desarrollo integral de cada estudiante.</p>
+        </div>
+
+        <div class="intro-cards">
+            <div class="card-destacada">
+                <i class="fas fa-award"></i>
+                <h4>Excelencia Académica</h4>
+                <p>Nivel formativo alto con docentes calificados enfocados en las competencias del futuro.</p>
+            </div>
+            <div class="card-destacada">
+                <i class="fas fa-microscope"></i>
+                <h4>Infraestructura Moderna</h4>
+                <p>Laboratorios de ciencia, tecnología, salas de computación y amplias áreas recreativas.</p>
+            </div>
+            <div class="card-destacada">
+                <i class="fas fa-heart"></i>
+                <h4>Formación en Valores</h4>
+                <p>Inculcamos respeto, disciplina, solidaridad y empatía como pilares de vida.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="colegio">
+        <h2 class="section-title">Nuestra Institución</h2>
+        <div class="colegio-container">
+            <div class="colegio-text">
+                <div class="mision-vision-box">
+                    <h3><i class="fas fa-bullseye"></i> Misión</h3>
+                    <p>Formar integralmente a niños y jóvenes con un alto nivel académico y sólidos valores morales, capaces de responder de manera crítica y creativa a los desafíos de un entorno globalizado, contribuyendo activamente al desarrollo sostenible de la sociedad.</p>
+                </div>
+                <div class="mision-vision-box">
+                    <h3><i class="fas fa-eye"></i> Visión</h3>
+                    <p>Ser reconocidos como una institución educativa líder a nivel nacional, referente de innovación pedagógica, tecnológica y formación de excelencia ciudadana, manteniendo siempre un ambiente seguro, inclusivo y en constante evolución.</p>
+                </div>
+            </div>
+            <div class="colegio-img">
+                <img src="imagenes/estudiantes.jpg" alt="Estudiantes estudiando">
+            </div>
+        </div>
+    </section>
+
+    <section id="actividades">
+        <h2 class="section-title">Actividades Escolares</h2>
+        <div class="actividades-grid">
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=400&q=80" alt="Día del niño"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">12 de Abril</div>
+                    <h4>Día del Niño</h4>
+                    <p>Festejamos a los más pequeños con juegos inflables, shows de magia, dulces y disfraces creativos.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="imagenes/felizdia.jpg" alt="Día del estudiante"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">21 de Septiembre</div>
+                    <h4>Día del Estudiante</h4>
+                    <p>Jornada recreativa al aire libre y eventos de integración juvenil celebrando la primavera.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="imagenes/madre.jpg" alt="Día de la madre"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">27 de Mayo</div>
+                    <h4>Día de la Madre</h4>
+                    <p>Homenaje solemne con poesía, danzas tradicionales y entrega de regalos hechos por los alumnos.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="imagenes/padre.jpg" alt="Día del padre"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">19 de Marzo</div>
+                    <h4>Día del Padre</h4>
+                    <p>Un compartir deportivo y un festival musical organizado con mucho cariño para los papás.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="imagenes/carnaval.jpg" alt="Carnaval"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">Febrero (Movible)</div>
+                    <h4>Carnaval Escolar</h4>
+                    <p>Entrada de comparsas, danzas folclóricas locales y concurso de disfraces ecológicos.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="imagenes/logocole.png" alt="Aniversario"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">23 de Junio</div>
+                    <h4>Aniversario del Colegio</h4>
+                    <p>Festejamos la fundación de "LA PRIMERA" con una gran velada cultural y reconocimientos académicos.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="imagenes/desfile.jpg" alt="Desfiles cívicos"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">06 de Agosto</div>
+                    <h4>Desfiles Cívicos</h4>
+                    <p>Nuestra prestigiosa banda de guerra rinde honores en el desfile escolar patrio de la comunidad.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=400&q=80" alt="Feria científica"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">14 de Octubre</div>
+                    <h4>Feria Científica</h4>
+                    <p>Presentación de proyectos innovadores, experimentos químicos y robótica aplicada por los alumnos.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=400&q=80" alt="Olimpiadas deportivas"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">12 de Julio</div>
+                    <h4>Olimpiadas Deportivas</h4>
+                    <p>Competencias de fútbol, básquetbol, atletismo y ajedrez para fomentar la salud y el trabajo en equipo.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=400&q=80" alt="Actos cívicos"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">Todos los Lunes</div>
+                    <h4>Actos Cívicos</h4>
+                    <p>Izamiento de la bandera, entonación de himnos y reflexiones semanales sobre ética y civismo.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <div class="actividad-img"><img src="imagenes/clausura.webp" alt="Clausura escolar"></div>
+                <div class="actividad-info">
+                    <div class="actividad-fecha">10 de Diciembre</div>
+                    <h4>Clausura Escolar</h4>
+                    <p>Entrega oficial de certificados, diplomas al mérito y acto de graduación de nuestros egresados.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="calendario-box">
+            <h3><i class="far fa-calendar-alt"></i> Próximos Eventos Destacados en el Calendario</h3>
+            <div class="calendar-list">
+                <div class="calendar-item">
+                    <span>Reunión General de Organización de las Olimpiadas</span>
+                    <span class="calendar-date">05 Jul</span>
+                </div>
+                <div class="calendar-item">
+                    <span>Entrega de Informes de Avance de la Feria Científica</span>
+                    <span class="calendar-date">22 Sep</span>
+                </div>
+                <div class="calendar-item">
+                    <span>Ensayos Oficiales para el Desfile Cívico Institucional</span>
+                    <span class="calendar-date">01 Ago</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="panel">
+        <h2 class="section-title">Panel Informativo</h2>
+        <div class="panel-grid">
+            <div class="comunicado-card">
+                <div class="comunicado-header">
+                    <i class="fas fa-user-tie"></i>
+                    <span class="comunicado-fecha">Hoy</span>
+                </div>
+                <h4>Avisos del Director</h4>
+                <p>Estimada comunidad, les recordamos que el horario de invierno continuará vigente hasta nuevo aviso de las autoridades.</p>
+            </div>
+            <div class="comunicado-card">
+                <div class="comunicado-header">
+                    <i class="fas fa-file-invoice"></i>
+                    <span class="comunicado-fecha">Hace 2 días</span>
+                </div>
+                <h4>Entrega de Boletines de Notas</h4>
+                <p>Las libretas digitales del segundo bimestre ya se encuentran disponibles para su descarga en el portal oficial.</p>
+            </div>
+            <div class="comunicado-card">
+                <div class="comunicado-header">
+                    <i class="fas fa-users"></i>
+                    <span class="comunicado-fecha">Esta semana</span>
+                </div>
+                <h4>Reuniones de Padres de Familia</h4>
+                <p>Este viernes a las 18:00 se llevará a cabo la reunión obligatoria del curso para coordinar el viaje de estudios.</p>
+            </div>
+            <div class="comunicado-card">
+                <div class="comunicado-header">
+                    <i class="fas fa-comments"></i>
+                    <span class="comunicado-fecha">Programado</span>
+                </div>
+                <h4>Entrevistas con Profesores</h4>
+                <p>Recuerden reservar su cita de atención a padres con los tutores de área los días martes y jueves en las mañanas.</p>
+            </div>
+            <div class="comunicado-card">
+                <div class="comunicado-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span class="comunicado-fecha">Aviso</span>
+                </div>
+                <h4>Suspensión de Clases</h4>
+                <p>El día de mañana se suspenden las clases presenciales por fumigación y desinfección preventiva del establecimiento.</p>
+            </div>
+            <div class="comunicado-card">
+                <div class="comunicado-header">
+                    <i class="fas fa-bullhorn"></i>
+                    <span class="comunicado-fecha">Abierta</span>
+                </div>
+                <h4>Convocatorias Abiertas</h4>
+                <p>Inscripciones abiertas para formar parte del Coro Institucional y del Club Escolar de Robótica Avanzada.</p>
+            </div>
+            <div class="comunicado-card">
+                <div class="comunicado-header">
+                    <i class="fas fa-clock"></i>
+                    <span class="comunicado-fecha">Actualizado</span>
+                </div>
+                <h4>Horarios de Clases</h4>
+                <p>Ya se encuentran publicados los horarios actualizados para los exámenes finales en los murales de cada aula.</p>
+            </div>
+            <div class="comunicado-card">
+                <div class="comunicado-header">
+                    <i class="fas fa-star"></i>
+                    <span class="comunicado-fecha">Importante</span>
+                </div>
+                <h4>Actividades Importantes</h4>
+                <p>Agradecemos a todos los estudiantes por su destacada participación en el simulacro de sismos realizado con éxito.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="section-title">Consulta de Notas y Contacto</h2>
+        <div class="form-container">
+            <form id="consultaForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombrePadre">Nombre del Padre o Tutor *</label>
+                        <input type="text" id="nombrePadre" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="nombreEstudiante">Nombre del Estudiante *</label>
+                        <input type="text" id="nombreEstudiante" required placeholder="Ej. Carlos Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="curso">Curso *</label>
+                        <select id="curso" required>
+                            <option value="">Seleccione el curso...</option>
+                            <option value="Primaria - 1º Año">Primaria - 1º Año</option>
+                            <option value="Primaria - 6º Año">Primaria - 6º Año</option>
+                            <option value="Secundaria - 1º Año">Secundaria - 1º Año</option>
+                            <option value="Secundaria - 6º Año">Secundaria - 6º Año</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="profesor">Profesor a Consultar *</label>
+                        <select id="profesor" required>
+                            <option value="">Seleccione al docente...</option>
+                            <option value="Prof. Ana Gómez (Matemáticas)">Prof. Ana Gómez (Matemáticas)</option>
+                            <option value="Prof. Luis Arce (Lenguaje)">Prof. Luis Arce (Lenguaje)</option>
+                            <option value="Prof. Marta Quiroga (Ciencias)">Prof. Marta Quiroga (Ciencias)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" required placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Número de Teléfono *</label>
+                        <input type="tel" id="telefono" required placeholder="Ej. 76543210">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="asunto">Asunto *</label>
+                        <input type="text" id="asunto" required placeholder="Ej. Solicitud de informe de calificaciones">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="mensaje">Mensaje / Detalle de la Consulta *</label>
+                        <textarea id="mensaje" rows="5" required placeholder="Escriba su consulta de manera detallada aquí..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Consulta</button>
+            </form>
+            <div id="successMessage" class="mensaje-exito">
+                Su consulta fue enviada correctamente. Un profesor responderá lo antes posible.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-box">
+                <h3>Colegio "LA PRIMERA"</h3>
+                <p>Comprometidos con el desarrollo integral y el éxito del estudiante desde su base formativa.</p>
+            </div>
+            <div class="footer-box">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Av. De la Excelencia Educativa, Nº 456</p>
+                <p><i class="fas fa-phone"></i> +591 2 2345678</p>
+                <p><i class="fas fa-envelope"></i> info@laprimera.edu.bo</p>
+            </div>
+            <div class="footer-box">
+                <h4>Redes Sociales</h4>
+                <p>Sigue de cerca todas nuestras novedades:</p>
+                <div class="social-icons">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Derechos reservados &copy; 2026 - Colegio LA PRIMERA. Diseño Profesional.
+        </div>
+    </footer>
+
+    <div id="btn-back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Función para saltar la pantalla de bienvenida con transición
+        function enterSite() {
+            const welcome = document.getElementById('welcome-screen');
+            welcome.classList.add('hidden');
+            // Guardar en sessionStorage para que no aparezca de nuevo en la misma sesión al recargar
+            sessionStorage.setItem('entered', 'true');
+        }
+
+        // Revisar si ya ingresó antes en esta sesión
+        window.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem('entered') === 'true') {
+                document.getElementById('welcome-screen').style.display = 'none';
+            }
+        });
+
+        // Menú responsive móvil (Hamburger)
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            // Cambiar icono entre barra y equis
+            const icon = mobileMenu.querySelector('i');
+            if (navList.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Cerrar menú al hacer clic en un enlace en móviles
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+                mobileMenu.querySelector('i').classList.remove('fa-times');
+                mobileMenu.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Resaltar sección activa en el menú al hacer Scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            const scrollPos = window.scrollY;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Mostrar/Ocultar botón de "Volver arriba"
+            const btnTop = document.getElementById('btn-back-to-top');
+            if (scrollPos > 300) {
+                btnTop.classList.add('show');
+            } else {
+                btnTop.classList.remove('show');
+            }
+        });
+
+        // Función para volver arriba de manera fluida
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Validación interactiva del formulario con JavaScript
+        const form = document.getElementById('consultaForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevenir el envío real del formulario
+
+            // Simulación de envío exitoso
+            successMessage.style.display = 'block';
+            form.reset(); // Limpiar campos
+
+            // Ocultar mensaje después de 6 segundos de manera automática
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
